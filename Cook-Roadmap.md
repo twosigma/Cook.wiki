@@ -12,8 +12,12 @@ Building a gRPC API would give us a higher-performance API that's easier to inte
 Beyond the usefulness of gRPC on its own, we would want to provide pre-made client libs for any languages we want to have first class support.
 There are 2 main features for the client libs:
 
-. The library should handle bundling delta-updates into full state structs to pass to the client, so that the client doesn't need to receive large status updates from the server, and so that the user of the API doesn't need to merge the deltas themselves. This should be easy with protobuf's `merge_from` functionality.
-. The library should manage UUIDs for newly submitted jobs on its own. Importantly, it should serialize those UUIDs to a local instance of SQLlite or another multi-lang database. This way, we can provide a set of Python command-line tools to interact with and inspect jobs launched by a single client. This functionality must be extensible so that other database and integrations can be done easily.
+- The library should handle bundling delta-updates into full state structs to pass to the client, so that the client doesn't need to receive large status updates from the server, and so that the user of the API doesn't need to merge the deltas themselves.
+This should be easy with protobuf's `merge_from` functionality.
+
+- The library should manage UUIDs for newly submitted jobs on its own.
+Importantly, it should serialize those UUIDs to a local instance of SQLlite or another multi-lang database. This way, we can provide a set of Python command-line tools to interact with and inspect jobs launched by a single client.
+This functionality must be extensible so that other database and integrations can be done easily.
 
 ## Multi Data Center support
 
