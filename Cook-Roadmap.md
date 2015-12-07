@@ -19,12 +19,23 @@ This should be easy with protobuf's `merge_from` functionality.
 Importantly, it should serialize those UUIDs to a local instance of SQLlite or another multi-lang database. This way, we can provide a set of Python command-line tools to interact with and inspect jobs launched by a single client.
 This functionality must be extensible so that other database and integrations can be done easily.
 
+## Support for other computational frameworks on top of Cook
+
+Today, Cook has support for Spark in coarse-grained scheduling mode.
+We could add support for fine-grained scheduling mode in Spark, or other computational frameworks, such as Presto, Hadoop v2, or other engines.
+
 ## Multi Data Center support
 
 Cook was built to federate between multiple data centers, and automatically balance the set of available jobs between those data centers.
 This will enable more robust support for hybrid cloud and multi-region deployments, so that jobs will continue to run in spite of an entire data center loss.
 
-## Support for Services
+The major design question remaining is what should the semantics be of losing a region--should we assume that all jobs are "orphaned" there, or should every job be replicated to every region, so that regions can autonomously attempt to reclaim and run jobs that previously had failed.
+
+## DCOS Package
+
+Cook should have a DCOS package for getting started easily on DCOS clusters.
+
+## Support for Long-Running Services
 
 Cook could be used to support services that can be preempted.
 Although this is possible today, Cook assumes that all jobs should be completed after a few days, and will take steps to ensure they don't run forever.
@@ -34,7 +45,9 @@ This would simply require adding new considerations for service jobs.
 
 Cook could have a mechanism to express locality information to it, so that Fenzo could try to place tasks on hosts with better locality scores.
 Locality could be used to represent hosts that already have particular URIs on them (thanks to the fetcher cache); it could be used to have jobs run on hosts that are closer to datasets/caches they would need to use.
+
 Locality would need to be designed to be extensible in a simple manner, so that custom locality hints would be easy to express.
+We must enumerate several use cases, so that we can form a design for these use cases.
 
 ## UI
 
